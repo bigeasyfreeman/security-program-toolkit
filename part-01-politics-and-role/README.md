@@ -24,7 +24,7 @@ Connect via read-only MCP (or ingest scoped exports) to our job description or i
 
 ## 2. Decision trail on one exposure
 ```markdown
-Using read-only MCP access or scoped exports across git history, PRs, access-change tickets, change management logs, and operating docs (Jira, Linear, ServiceNow, Notion) for [specific system/exposure], reconstruct the decision trail. Return: (1) the original rationale and constraints behind the design, (2) who approved it and whose comments carried the decision, (3) the current operating owner and downstream dependencies, (4) gaps where ownership or rationale is missing, and (5) the exact list of approvers, implementers, and operators who need to sign off on the fix. Cite every finding with links.
+Using read-only MCP access or scoped exports across git history, PRs, access-change tickets, change management logs, and operating docs (Jira, Linear, ServiceNow, Notion) for [specific system/exposure], reconstruct the decision trail. Return: (1) the original rationale and constraints behind the design, (2) who approved it and whose comments carried the decision, (3) the current operating owner and downstream dependencies, (4) gaps where ownership or rationale is missing, and (5) a proposed list of approvers, implementers, and operators to confirm with the system owner. Separate confirmed roles from inferences, mark missing history as unknown, and cite every finding with links.
 ```
 **Next move:** Verify roles directly with the system owner before going to a wider group, then walk the verified exposure (with dependencies, staffing, and upkeep priced in) through the approval chain.
 
@@ -40,7 +40,7 @@ Review these scoped exports (or read-only MCP sources) of recent customer/fraud 
 
 ## 4. CI friction cleanup and safe-rollout check
 ```markdown
-Inspect these read-only CI configs, recent build-duration logs, and the last 30 days of security scan findings. Identify: (1) one verified speedup or cleanup that removes developer build friction today, (2) where one high-signal security check could run in shadow mode first without blocking merges, (3) the false-positive rate and rollback path required before turning on enforcement, and (4) a draft ticket naming the findings owner and ongoing maintenance expectations.
+Inspect these read-only CI configs, recent build-duration logs, and the last 30 days of security scan findings. Identify: (1) one verified speedup or cleanup that removes developer build friction today, (2) where one high-signal security check could run in shadow mode first without blocking merges, (3) the false-positive rate from reviewed findings (if findings have not been reviewed, return a validation plan instead of a rate) plus the rollback path required before turning on enforcement, and (4) a draft ticket with a proposed findings owner to confirm and ongoing maintenance expectations.
 ```
 **Next move:** Ship the build speedup and shadow-mode check with the pipeline owner first. Measure build time and false-positive rate before asking to block merges.
 
@@ -50,4 +50,4 @@ Inspect these read-only CI configs, recent build-duration logs, and the last 30 
 ```markdown
 Using read-only MCP access or scoped exports of our last resolved critical security ticket, its linked PRs, and deployment records (Jira, Linear, ServiceNow, GitHub/GitLab), reconstruct the timeline from discovery to verified remediation. Break down every delay by what the work was waiting on (triage, owner assignment, approval, code review, testing, or deploy) and cite the evidence. Separate confirmed causes from unknowns, then propose one concrete change to cut the longest wait, including who owns it, what authority it needs, and how we test it safely.
 ```
-**Next move:** Point your next automation or process fix at the single longest wait—not at generating more findings.
+**Next move:** Point your next automation or process fix at the single longest wait, not at generating more findings.
