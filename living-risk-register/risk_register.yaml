@@ -1,0 +1,97 @@
+company_profile:
+  name: "Example SaaS Co"
+  industry: "B2B SaaS"
+  dbir_vertical: "Information (Verizon DBIR 2026)"
+  dbir_source: "sources/verizon_dbir_2026.pdf"
+  control_framework: "NIST 800-53" # Interchangeable: NIST 800-53 | SOC 2 | ISO 27001 | CIS | HIPAA | PCI-DSS | none
+  stage_and_size: "Series B, 45 engineers"
+  last_updated: "2026-12-02"
+  crown_jewels:
+    - id: "CJ-1"
+      name: "Multi-tenant production customer database"
+      why_it_matters: "Cross-tenant exposure or exfiltration triggers enterprise contract breach and churn."
+      owner: "VP of Engineering"
+    - id: "CJ-2"
+      name: "Production cloud admin & CI/CD deploy credentials"
+      why_it_matters: "Compromise enables full environment takeover, ransom, or malicious code push."
+      owner: "Head of Platform"
+
+threat_groups:
+  # Generated dynamically from business recon + latest Verizon DBIR vertical patterns
+  - code: "BWA"
+    name: "Basic Web Application Attacks & Auth Abuse"
+    dbir_pattern: "Basic Web Application Attacks"
+    company_specific_exposure: "Broken object-level authorization or stolen API tokens exposing multi-tenant customer data."
+    domains: ["Operational", "Legal"]
+    control_mappings: ["AC-2", "AC-6", "SI-4"]
+  - code: "SYS"
+    name: "System Intrusion & Credential Compromise"
+    dbir_pattern: "System Intrusion"
+    company_specific_exposure: "Leaked long-lived cloud/CI credentials or exposed admin surfaces leading to prod compromise."
+    domains: ["Operational", "Financial"]
+    control_mappings: ["AC-6", "IA-5", "SC-12", "IR-4"]
+  - code: "PRM"
+    name: "Privilege Misuse & Insider / Agentic Abuse"
+    dbir_pattern: "Privilege Misuse"
+    company_specific_exposure: "Unscoped internal admin tools or coding agents pulling sensitive prod data or secrets."
+    domains: ["Legal", "Strategic"]
+    control_mappings: ["AC-2", "AC-6", "AU-6", "MP-5"]
+
+risks:
+  - id: "RISK-001"
+    title: "Systemic IDOR across core API endpoints"
+    threat_group: "BWA"
+    threat_avenue: "External" # External | Internal | Supply-Chain | Agentic
+    crown_jewel: "CJ-1"
+    scope: "AppSec"
+    explanation: "Tenant authorization checks are implemented ad hoc per route instead of centrally, leaving multiple endpoints vulnerable to cross-tenant object access."
+    example_scenario: "Authenticated customer modifies object IDs in export requests to download another tenant's records."
+    scores:
+      likelihood: 8
+      impact: 9
+      engineering_friction: 9 # Requires product-wide auth middleware rewrite
+      composite_risk: 8.5
+      bucket: "strategic_bet"
+    compensating_guardrails:
+      - "Alert on cross-tenant object ID access mismatches and abnormal bulk export volume"
+      - "Enforce strict tenant-claim validation at API gateway for top 5 high-risk routes"
+    remediation_steps:
+      - "Introduce centralized tenant authorization middleware across core API services"
+      - "Add mandatory cross-tenant negative authorization tests in CI"
+    control_mappings: ["AC-6", "SI-4"]
+    status: "guardrail_active" # hypothesis | open | guardrail_active | in_progress | accepted | closed
+    owner: "Staff Backend Lead"
+    risk_acceptor: "VP of Engineering"
+    revisit_date: "2027-01-15"
+    evidence:
+      - "PR-1842 (auth middleware RFC)"
+      - "SEC-109 (verified cross-tenant export reproduction)"
+    last_verified: "2026-12-02"
+
+  - id: "RISK-002"
+    title: "Long-lived production deploy keys stored in shared CI variables"
+    threat_group: "SYS"
+    threat_avenue: "Internal"
+    crown_jewel: "CJ-2"
+    scope: "Cloud Sec"
+    explanation: "Static cloud admin keys with broad prod permissions are accessible to every repo maintainer via shared CI environment variables."
+    example_scenario: "Compromised developer token or rogue PR exfiltrates static deploy key and spins up unauthorized prod access."
+    scores:
+      likelihood: 7
+      impact: 9
+      engineering_friction: 3 # OIDC migration is well-documented and isolated to CI workflows
+      composite_risk: 8.0
+      bucket: "ship_now"
+    compensating_guardrails:
+      - "Require maintainer approval on workflow file changes"
+    remediation_steps:
+      - "Replace static keys with short-lived OIDC federation scoped per service"
+      - "Rotate and revoke existing static keys after verifying zero residual consumers"
+    control_mappings: ["AC-6", "IA-5", "SC-12"]
+    status: "open"
+    owner: "Head of Platform"
+    risk_acceptor: ""
+    revisit_date: "2026-12-20"
+    evidence:
+      - "CI config audit export (2026-12-01)"
+    last_verified: "2026-12-02"
