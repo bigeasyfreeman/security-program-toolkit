@@ -21,9 +21,16 @@ Five scoped, read-only agent prompts for anyone who just got hired to run securi
 4. CI friction cleanup and shadow-mode rollout plan
 5. Remediation wait-time audit on your last critical fix
 
+### [Part 2: First 30 Days as an IC (Discovery & Cleanup Prompts)](./part-02-first-30-days/)
+Five read-only discovery and staged-cleanup prompts covering Google Workspace/Okta/AWS/GCP/macOS and Microsoft 365/Entra ID/Azure/Intune/Windows:
+1. Outside-in recon, daily diff, and WAF cleanup
+2. IdP, OAuth/shadow-AI, and staged cleanup pack
+3. Cloud IAM, IaC `0.0.0.0/0`, and prod-vault cleanup
+4. Repo posture, secret triage, and first-PR prep
+5. Check for compromise and find recurring problems
+
 ## Upcoming series modules
 New prompts and templates will land here alongside each installment:
-- Part 2: First 30 days in a startup vs. a large organization
 - Part 3: A SWE's take on security vs. a non-SWE's take
 - Part 4: Security operations (the ugly part)
 - Part 5: Infrastructure, first principles, and defense in depth
