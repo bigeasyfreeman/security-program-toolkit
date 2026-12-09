@@ -27,7 +27,7 @@ Five read-only discovery and staged-cleanup prompts covering Google Workspace/Ok
 2. IdP, OAuth/shadow-AI, and staged cleanup pack
 3. Cloud IAM, IaC `0.0.0.0/0`, and prod-vault cleanup
 4. Repo posture, secret triage, and first-PR prep
-5. 30-incident patterns, Day-20 threat hunt, and pain-mining
+5. Check for compromise and find recurring problems
 
 ## Upcoming series modules
 New prompts and templates will land here alongside each installment:
