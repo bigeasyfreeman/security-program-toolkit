@@ -13,7 +13,7 @@ A git-native YAML risk register (`risk_register.yaml`) that balances **likelihoo
 - **Mode 3 (Drift loop):** Weekly or biweekly read-only sweep across PRs, tickets, and configs to catch new risks, friction changes, and expired risk acceptances.
 - **`render.py`:** Deterministically recomputes scores and action buckets (`ship_now`, `strategic_bet`, `quick_win`, `monitor_or_accept`) and outputs `risk_register.csv` + `RISK_SUMMARY.md`.
 
-### [Part 1: Politics, Mandate & Role Prompts](./part-01-politics-and-role/)
+### [Part 1: Politics, Mandate & Role Prompts](./part-01-politics-and-role/) ([Read Part 1](https://x.com/efree_security/status/2128196938155614440))
 Five scoped, read-only agent prompts for anyone who just got hired to run security or just got mandated to take it on:
 1. Mandate and ownership gap audit
 2. Decision trail on a single real exposure
@@ -21,7 +21,7 @@ Five scoped, read-only agent prompts for anyone who just got hired to run securi
 4. CI friction cleanup and shadow-mode rollout plan
 5. Remediation wait-time audit on your last critical fix
 
-### [Part 2: First 30 Days as an IC (Discovery & Cleanup Prompts)](./part-02-first-30-days/)
+### [Part 2: First 30 Days as an IC (Discovery & Cleanup Prompts)](./part-02-first-30-days/) ([Read Part 2](https://x.com/efree_security/status/2130753411939439038))
 Five read-only discovery and staged-cleanup prompts covering Google Workspace/Okta/AWS/GCP/macOS and Microsoft 365/Entra ID/Azure/Intune/Windows:
 1. Outside-in recon, daily diff, and WAF cleanup
 2. IdP, OAuth/shadow-AI, and staged cleanup pack
@@ -29,9 +29,16 @@ Five read-only discovery and staged-cleanup prompts covering Google Workspace/Ok
 4. Repo posture, secret triage, and first-PR prep
 5. Check for compromise and find recurring problems
 
+### [Part 3: SWE vs. Non-SWE Security (Cross-Training & Translation Prompts)](./part-03-swe-vs-non-swe/)
+Five read-only prompts to close blind spots on both sides of the SWE vs. non-SWE divide:
+1. For non-SWEs: read a repo and auth flow like an engineer
+2. For SWEs entering security: audit the non-code company you usually miss
+3. For SWE execs and hiring managers: build a real security hiring scorecard
+4. For both sides: translate risk before a design review turns into a turf war
+5. Audit your repos for developer friction trends that breed bugs and risk
+
 ## Upcoming series modules
 New prompts and templates will land here alongside each installment:
-- Part 3: A SWE's take on security vs. a non-SWE's take
 - Part 4: Security operations (the ugly part)
 - Part 5: Infrastructure, first principles, and defense in depth
 - Part 6: Legal and compliance as its scope changes
