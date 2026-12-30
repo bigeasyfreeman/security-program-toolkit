@@ -29,7 +29,7 @@ Five read-only discovery and staged-cleanup prompts covering Google Workspace/Ok
 4. Repo posture, secret triage, and first-PR prep
 5. Check for compromise and find recurring problems
 
-### [Part 3: SWE vs. Non-SWE Security (Cross-Training & Translation Prompts)](./part-03-swe-vs-non-swe/)
+### [Part 3: SWE vs. Non-SWE Security (Cross-Training & Translation Prompts)](./part-03-swe-vs-non-swe/) ([Read Part 3](https://x.com/efree_security/status/2133240473783267501))
 Five read-only prompts to close blind spots on both sides of the SWE vs. non-SWE divide:
 1. For non-SWEs: read a repo and auth flow like an engineer
 2. For SWEs entering security: audit the non-code company you usually miss
