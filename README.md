@@ -38,12 +38,13 @@ Five read-only prompts to close blind spots on both sides of the SWE vs. non-SWE
 5. Audit your repos for developer friction trends that breed bugs and risk
 
 ### [Part 4: Security Operations (Watcher on the Wall Prompts)](./part-04-security-operations/)
-Five read-only prompts to cut the SIEM cost-center tax, hunt first-seen anomalies and insider-threat outliers, expose noisy infra rot, and turn a 120-day CloudTrail/Okta baseline into zero-standing-access JIT:
+Six read-only prompts to cut the SIEM cost-center tax, hunt first-seen anomalies and insider-threat outliers, expose noisy infra rot, turn a 120-day CloudTrail/Okta baseline into zero-standing-access JIT, and hunt malicious traffic at the edge in WAF logs:
 1. Audit your log coverage, SIEM spend, and bucket-migration plan
 2. Hunt first-seen anomalies across endpoints, cloud, and deploys
 3. Catch insider-threat and dormancy outliers across IdP, Drive/SharePoint, and GitHub
 4. Kill noisy SIEM alerts and expose unfixed operational rot
 5. Turn a 120-day CloudTrail/Okta baseline into a zero-standing-access JIT plan
+6. Hunt shit traffic at the edge (WAF log triage and autonomous-attacker probes)
 
 ## Upcoming series modules
 New prompts and templates will land here alongside each installment:
