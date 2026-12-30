@@ -29,7 +29,7 @@ Five read-only discovery and staged-cleanup prompts covering Google Workspace/Ok
 4. Repo posture, secret triage, and first-PR prep
 5. Check for compromise and find recurring problems
 
-### [Part 3: SWE vs. Non-SWE Security (Cross-Training & Translation Prompts)](./part-03-swe-vs-non-swe/)
+### [Part 3: SWE vs. Non-SWE Security (Cross-Training & Translation Prompts)](./part-03-swe-vs-non-swe/) ([Read Part 3](https://x.com/efree_security/status/2133240473783267501))
 Five read-only prompts to close blind spots on both sides of the SWE vs. non-SWE divide:
 1. For non-SWEs: read a repo and auth flow like an engineer
 2. For SWEs entering security: audit the non-code company you usually miss
@@ -37,9 +37,16 @@ Five read-only prompts to close blind spots on both sides of the SWE vs. non-SWE
 4. For both sides: translate risk before a design review turns into a turf war
 5. Audit your repos for developer friction trends that breed bugs and risk
 
+### [Part 4: Security Operations (Watcher on the Wall Prompts)](./part-04-security-operations/)
+Five read-only prompts to cut the SIEM cost-center tax, hunt first-seen anomalies and insider-threat outliers, expose noisy infra rot, and turn a 120-day CloudTrail/Okta baseline into zero-standing-access JIT:
+1. Audit your log coverage, SIEM spend, and bucket-migration plan
+2. Hunt first-seen anomalies across endpoints, cloud, and deploys
+3. Catch insider-threat and dormancy outliers across IdP, Drive/SharePoint, and GitHub
+4. Kill noisy SIEM alerts and expose unfixed operational rot
+5. Turn a 120-day CloudTrail/Okta baseline into a zero-standing-access JIT plan
+
 ## Upcoming series modules
 New prompts and templates will land here alongside each installment:
-- Part 4: Security operations (the ugly part)
 - Part 5: Infrastructure, first principles, and defense in depth
 - Part 6: Legal and compliance as its scope changes
 - Part 7: Managing your attack surface
